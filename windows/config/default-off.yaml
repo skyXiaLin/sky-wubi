@@ -1,0 +1,18 @@
+# Original sky-wubi configuration; MIT. User learning is OFF by default.
+config_version: '1.0'
+schema_list:
+  - schema: qingwubi
+menu:
+  page_size: 7
+switcher:
+  hotkeys: []
+  save_options: []
+  fix_schema_list_order: true
+ascii_composer:
+  good_old_caps_lock: true
+  switch_key:
+    Shift_L: commit_code
+    Shift_R: commit_code
+    Control_L: noop
+    Control_R: noop
+    Caps_Lock: clear

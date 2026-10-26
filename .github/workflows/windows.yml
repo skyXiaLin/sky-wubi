@@ -1,0 +1,52 @@
+name: Windows build and smoke test
+on:
+  push:
+    paths: ['windows/**', 'shared/**', '.github/workflows/windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows-x64:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install packaging tool
+        shell: pwsh
+        run: |
+          choco install nsis -y --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'NSIS installation failed' }
+          "$([Environment]::GetFolderPath('ProgramFilesX86'))\NSIS" | Out-File -FilePath $env:GITHUB_PATH -Append
+      - name: Build offline suite
+        shell: bash
+        run: bash windows/scripts/build.sh
+      - name: Install on fresh disposable Windows runner
+        shell: pwsh
+        run: |
+          $p = Start-Process windows/dist/sky-wubi-windows-0.1.0-setup.exe -ArgumentList '/S' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Suite installation failed: $($p.ExitCode)" }
+          $key = 'Registry::HKEY_CURRENT_USER\Software\Rime\Weasel'
+          $data = (Get-ItemProperty $key).RimeUserDir
+          if ($data -ne "$env:APPDATA\SkyWubi") { throw 'Wrong user directory' }
+          foreach ($f in 'qingwubi.schema.yaml','wubi86.table.bin','pinyin_simp.table.bin') {
+            if (!(Test-Path "$data\build\$f")) { throw "Missing deployed file: $f" }
+          }
+          if ((Get-ItemProperty "$key\Updates").CheckForUpdates -ne '0') { throw 'Automatic update not disabled' }
+          $base = (Get-ItemProperty 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Rime\Weasel').WeaselRoot
+          "WEASEL_ROOT=$base" | Out-File -FilePath $env:GITHUB_ENV -Append
+      - name: Compile native engine regression test
+        shell: cmd
+        run: |
+          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+          cl /nologo /EHsc /std:c++17 /utf-8 windows\tests\engine_smoke.cpp /Fe:windows\dist\engine-smoke.exe
+      - name: Test Windows Rime DLL with isolated non-private data
+        shell: pwsh
+        run: |
+          & windows/dist/engine-smoke.exe "$env:WEASEL_ROOT\rime.dll" "$PWD\windows\stage\data" "$env:RUNNER_TEMP\sky-wubi-engine-test"
+          if ($LASTEXITCODE -ne 0) { throw 'Engine regression failed' }
+      - name: Keep build artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sky-wubi-windows-build
+          path: windows/dist/*.exe

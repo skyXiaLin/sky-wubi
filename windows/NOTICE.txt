@@ -1,0 +1,28 @@
+sky五笔 Windows 0.1.0 — 测试版
+
+本离线套件是配置与安装包装器，不是新开发的 Windows 输入法内核。
+内含未经修改的官方小狼毫 0.17.4 安装程序；小狼毫由 Rime 社区维护，
+与 sky五笔无从属、背书关系。系统输入源仍可能显示“小狼毫 / Weasel”。
+
+原创安装脚本、方案、配色：MIT（见 Licenses/QingWubi-MIT.txt）。
+小狼毫 Weasel：GPL-3.0，完整许可见 Licenses/Weasel-GPL-3.0.txt。
+固定源码：9cc96e20dc71b80876b12f689bb5863c76c2a7ed（0.17.4）。
+源码：https://github.com/rime/weasel/tree/0.17.4
+官方安装器：https://github.com/rime/weasel/releases/tag/0.17.4
+发布页提供对应上游源码包；底座未被修改。依赖的版本与构建说明见源码包。
+Rime 及第三方库保留各自许可，见 Licenses 和官方安装目录。
+五笔词库：rime-wubi，LGPL-3.0；拼音：rime-pinyin-simp，Apache-2.0。
+原始词典在仓库 shared/dictionaries，保留原署名，不包含个人学习数据。
+Logo 使用本项目已有 AI 辅助设计，不使用搜狗标识或词库。
+
+基础输入无需联网，未添加云候选、广告、遥测或上传代码。
+本地学习默认关闭；启用后敏感内容也可能写入用户词库。
+套件关闭当前用户的小狼毫自动更新检查，恢复时恢复原设置。
+上游仍带手动更新/帮助链接；离线设计不代表系统强制断网或独立安全审计。
+
+安装将当前用户 Rime 数据路径切换到 %APPDATA%\SkyWubi。
+已有数据不删除、不自动迁移；请先保存工作并备份。
+卸载套件不卸载共用的小狼毫，也不删除词库与备份。
+软件按现状提供，不担保无缺陷。安装器未做商业代码签名。
+不要关闭 Defender / SmartScreen，不要盲目绕过安全警告。
+先在非生产 Windows 电脑试用，并保留系统输入法。

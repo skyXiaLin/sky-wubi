@@ -1,10 +1,13 @@
 .DS_Store
 build/
 dist/
-Vendor/dist/
-Vendor/librime-*/
-Vendor/rime-wubi-*/
-Vendor/rime-pinyin-simp-*/
+macos/Vendor/dist/
+macos/Vendor/librime-*/
+macos/Vendor/rime-wubi-*/
+macos/Vendor/rime-pinyin-simp-*/
+windows/vendor/*.exe
+windows/vendor/*.tar.gz
+windows/stage/
 *.userdb/
 *.userdb.txt
 *.log
