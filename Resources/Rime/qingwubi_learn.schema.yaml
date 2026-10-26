@@ -1,0 +1,14 @@
+__include: qingwubi.schema:/
+schema:
+  schema_id: qingwubi_learn
+  name: 清五笔·本地学习
+  version: '0.1.0'
+  dependencies: [qing_pinyin]
+__patch:
+  schema/schema_id: qingwubi_learn
+  schema/name: 清五笔·本地学习
+  translator/enable_user_dict: true
+  translator/enable_encoder: true
+  translator/encode_commit_history: true
+  translator/max_phrase_length: 4
+  pinyin/enable_user_dict: true

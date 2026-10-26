@@ -1,0 +1,34 @@
+清五笔 0.1.0 第三方组件声明
+
+清五笔是独立的 macOS InputMethodKit 前端，不是搜狗产品，也不是 Rime 官方发行版。
+未复制 Squirrel 的前端代码、品牌图标或 Sparkle 更新组件。
+应用原创部分：MIT（QingWubi-MIT.txt）。
+
+引擎：Rime / librime 1.17.0，BSD-3-Clause（librime.txt）
+https://github.com/rime/librime/tree/33e7814
+官方 macOS Universal 二进制：
+https://github.com/rime/librime/releases/download/1.17.0/rime-33e7814-macOS-universal.tar.bz2
+下载归档 SHA-256：11d8dc663c6ec06d5ccb6111ba664a9e7b631b703ac6acd07cffbac664021850
+仅打包 librime.1.dylib；不打包 Lua、预测、octagram 插件。
+最终应用对该动态库重做本地 ad-hoc 签名，文件哈希因此不同于下载件。
+
+五笔：rime-wubi，LGPL-3.0（wubi-LGPL-3.0.txt 及 GPL-3.0.txt）
+https://github.com/rime/rime-wubi/tree/152a0d3f3efe40cae216d1e3b338242446848d07
+未修改原始 wubi86.dict.yaml；它随应用放在 Contents/Resources/Rime 中。
+码表作者与贡献者署名保留在词典原文件头部；原始来源包括极点五笔码表。
+
+拼音：rime-pinyin-simp，Apache-2.0（pinyin-Apache-2.0.txt）
+https://github.com/rime/rime-pinyin-simp/tree/0c6861ef7420ee780270ca6d993d18d4101049d0
+源自 Android 开源拼音输入法词库。原始 pinyin_simp.dict.yaml 未修改，随应用保留。
+两个词库均可修改后重新编译，步骤见项目 README.md；没有禁止修改/调试的限制。
+
+官方 librime 构建依赖（按 1.17.0 源码子模块记录，许可随附）：
+glog 7b134a5c82c0c0b5698bb6bf7a835b230c5638e4，BSD-3-Clause，glog.txt
+leveldb 99b3c03b3284f5886f9ef9a4ef703d57373e61be，BSD-3-Clause，leveldb.txt
+marisa-trie 3e87d53b78e15f2f43783d5e376561a8c9722051，选用 BSD-2-Clause，marisa.txt
+OpenCC 556ed22496d650bd0b13b6c163be9814637970ae，Apache-2.0，OpenCC.txt
+yaml-cpp 2f86d13775d119edbb69af52e5f566fd65c6953b，MIT，yaml-cpp.txt
+Boost 1.89.0，Boost Software License 1.0，boost.txt
+darts-clone，BSD-3-Clause，darts-clone.txt
+
+本程序按“现状”提供。首版未经 Apple Developer ID 签名、公证或独立安全审计。

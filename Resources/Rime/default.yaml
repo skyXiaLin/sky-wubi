@@ -1,0 +1,10 @@
+config_version: '1.0'
+schema_list:
+  - schema: qingwubi
+  - schema: qingwubi_learn
+menu:
+  page_size: 7
+switcher:
+  hotkeys: []
+  save_options: []
+  fix_schema_list_order: true

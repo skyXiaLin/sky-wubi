@@ -1,0 +1,10 @@
+Generated with the built-in image_gen tool. Logo concept only; installed application and menu icon are unchanged.
+
+Use case: logo-brand.
+Asset type: original logo concept for "sky五笔", a privacy-conscious offline macOS Chinese Wubi86 + Pinyin input method.
+Primary request: design a polished, original and highly recognizable identity that feels calm, precise and lightweight. A single centered brand lockup, not a sheet of alternatives.
+Symbol: a beautifully proportioned blue macOS-style rounded-square icon containing a custom white geometric Chinese character "五". Keep the character recognizably and correctly 五, not 王, 互, 云 or a generic maze. Use confident broad strokes and generous counters, gently rounded stroke terminals, with a subtle upward-flowing character detail suggesting the open sky without adding a separate cloud. The mark must have a strong simple silhouette and be suitable for later adaptation to a tiny menu bar icon.
+Typography: beneath the icon, the exact name "sky五笔", lowercase s-k-y and Chinese 五笔, in refined rounded contemporary sans serif, dark navy, carefully optically aligned Latin and Chinese baselines. No other text.
+Composition: icon dominates, wordmark clearly subordinate; spacious centered vertical lockup, crisp precise edges, generous transparent margins. Square image.
+Palette: sky blue and rich azure blue for the icon, white glyph, dark navy wordmark; a very restrained blue tonal transition is allowed, but no glass or metallic finish.
+Style: clean vector-like professional identity design delivered as a raster concept. No photographs, device mockups, keyboards, shields, locks, padlocks, slogans, tiny decorative marks, shadows outside the icon, watermarks, or existing company logos. Background genuinely transparent.

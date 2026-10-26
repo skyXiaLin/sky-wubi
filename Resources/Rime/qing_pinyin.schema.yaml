@@ -1,0 +1,14 @@
+# Build-only dependency, not exposed as a separate input mode.
+schema:
+  schema_id: qing_pinyin
+  name: 清五笔拼音词库
+  version: '0.1.0'
+translator:
+  dictionary: pinyin_simp
+  prism: qing_pinyin
+speller:
+  alphabet: abcdefghijklmnopqrstuvwxyz
+  delimiter: "'"
+  algebra:
+    - derive/^([nl])ue$/$1ve/
+    - derive/^([jqxy])u/$1v/

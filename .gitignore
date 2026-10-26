@@ -1,0 +1,13 @@
+.DS_Store
+build/
+dist/
+Vendor/dist/
+Vendor/librime-*/
+Vendor/rime-wubi-*/
+Vendor/rime-pinyin-simp-*/
+*.userdb/
+*.userdb.txt
+*.log
+.env
+.env.*
+!.env.example

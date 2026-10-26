@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'">
+<title>sky五笔 · 安装与使用说明</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f7f6;--card:#fff;--ink:#153b36;--text:#29413d;--muted:#667c76;--line:#d9e5e0;--accent:#087b6a;--soft:#e9f5f1;--warn:#fff3d8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{max-width:980px;margin:auto;padding:50px 28px 80px}header{padding:30px 0}h1{font-size:46px;letter-spacing:-2px;margin:10px 0;color:var(--ink)}h2{margin:0 0 20px;font-size:25px;color:var(--ink)}h3{margin:20px 0 8px;font-size:19px}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:2px}.lead{font-size:21px;max-width:680px}.tag{display:inline-block;border:1px solid var(--line);padding:3px 13px;border-radius:20px;margin:4px 6px 4px 0;font-size:13px}.section{background:var(--card);padding:30px 34px;margin:22px 0;border:1px solid var(--line);border-radius:20px}.note{background:var(--soft);padding:16px 20px;border-radius:12px}.warning{background:var(--warn);padding:16px 20px;border-radius:12px;color:#5a4515}.step{display:grid;grid-template-columns:38px 1fr;gap:14px;margin:21px 0}.number{width:34px;height:34px;border-radius:50%;background:var(--accent);color:white;text-align:center;line-height:34px;font-weight:700}.step p{margin:0}code,kbd{font-family:ui-monospace,SFMono-Regular,monospace;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:2px 6px;overflow-wrap:anywhere}kbd{white-space:nowrap}a{color:var(--accent)}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:left}th{color:var(--muted);font-size:13px}.figure{display:flex;align-items:center;gap:30px;flex-wrap:wrap;background:var(--soft);border-radius:14px;padding:24px}.figure img{width:360px;max-width:100%;border-radius:12px;box-shadow:0 10px 25px #0002}.figure div{flex:1;min-width:210px}.caption{font-size:13px;color:var(--muted)}ul,ol{padding-left:23px}footer{font-size:13px;color:var(--muted);margin-top:35px}.small{font-size:14px;color:var(--muted)}
+.figure img{width:272px;max-width:100%;height:auto}
+@media(prefers-color-scheme:dark){:root{--bg:#102522;--card:#19332e;--ink:#d6eee7;--text:#ccdfd9;--muted:#99b5ab;--line:#355047;--accent:#66d7bb;--soft:#24463e;--warn:#4a3e20}.number{color:#12372e}.warning{color:#f6dda7}}
+@media(max-width:600px){main{padding:22px 16px}h1{font-size:36px}.section{padding:23px 20px}.figure{padding:14px}table{font-size:13px}td,th{padding:9px 5px}}
+@media print{body{background:white;color:#111}main{padding:0}.section{break-inside:avoid;box-shadow:none}h1{font-size:32px}a{color:#111}.warning{background:#f5f5f5}}
+</style></head><body><main>
+<header><div class="eyebrow">sky五笔</div><h1>86 五笔＋拼音，离线混输。</h1>
+<p class="lead">不用在五笔与拼音之间切换。会打五笔就打五笔，忘了编码就直接打拼音。</p>
+<span class="tag">1.2.1 图标修正版</span><span class="tag">轻按 Shift 切换中英文</span><span class="tag">默认不记词</span><span class="tag">Apple Silicon / Intel 通用构建</span>
+</header>
+<div class="warning"><strong>先看这三点：</strong>这是首次制作的测试版，不是搜狗同等成熟度的替代品；没有 Apple Developer ID 签名和公证；本次只生成安装包，没有替你安装或切换输入法。先在无敏感内容的文本中试用，保留系统输入法作为备用。</div>
+
+<section class="section"><h2>1. 选一种安装方式</h2>
+<p class="note"><strong>从 0.1.0／0.1.1 更新：</strong>先保存工作，切换到系统“ABC”输入法，再安装新版。安装后退出登录并重新登录。菜单名称为“sky五笔”；如仍显示旧名称，在输入源设置中移除旧条目后重新添加。为覆盖升级而不产生两份输入法，磁盘中的应用名仍是“清五笔.app”，应用标识及本地数据目录也保持原样，已有设置和学习词库不会被此次更新删除。0.1.2 缩小候选框，并修复系统菜单动作没有转发到内部处理器的问题。</p>
+<h3>推荐：双击安装包</h3>
+<div class="step"><span class="number">1</span><p>打开 <strong>sky五笔-1.2.1-Universal.pkg</strong>。按安装器提示点“继续”“安装”，输入你自己的 Mac 管理员密码。不要把密码告诉任何人。</p></div>
+<div class="step"><span class="number">2</span><p>安装完成后，先保存工作，然后从苹果菜单<strong>退出登录，再登录</strong>。不是只关上窗口。这样 macOS 才能完整识别新输入法。</p></div>
+<div class="step"><span class="number">3</span><p>打开<strong>系统设置 → 键盘 → 文本输入 → 编辑</strong>，点左下角 <strong>＋</strong>。在“简体中文”中找到<strong>sky五笔</strong>并添加；找不到时也看一下“其他”，或者搜索“sky五笔”。</p></div>
+<div class="step"><span class="number">4</span><p>点击屏幕右上角的输入法菜单，选择“sky五笔”。打开“文本编辑”，新建一份空白文档，按下面的例子试打。</p></div>
+<p class="note">安装位置是 <code>/Library/Input Methods/清五笔.app</code>。安装包只放入这个独立的输入法应用，没有安装脚本，不会删除搜狗、鼠须管或更改它们的词库。</p>
+<h3>不想输入管理员密码？手动安装也可以</h3>
+<ol><li>解压 <strong>sky五笔-1.2.1-免管理员手动安装.zip</strong>，得到“清五笔.app”（为兼容升级保留的文件名）。</li>
+<li>在访达按 <kbd>Shift</kbd>＋<kbd>⌘</kbd>＋<kbd>G</kbd>，输入 <code>~/Library</code>。波浪号代表你自己的用户文件夹。</li>
+<li>在里面找到 <code>Input Methods</code> 文件夹；没有就新建这个名称的文件夹。把“清五笔.app”拷进去。</li>
+<li>退出登录、重新登录，然后按上面的第 3、4 步添加输入源。</li></ol>
+<p class="small">两种方式只选一种，避免系统级与用户级各装一份。手动安装的实际位置是 <code>~/Library/Input Methods/清五笔.app</code>。</p>
+<h3>出现“无法验证开发者”怎么办？</h3>
+<p>这是本地测试包的签名限制。先确认文件确实来自本项目，可用同目录的 SHA256SUMS.txt 对照校验值。如果 macOS 提供正常的单次批准入口，可在<strong>系统设置 → 隐私与安全</strong>查看这次被阻止的安装器／应用，核对名称后点“仍要打开”。如果没有此入口或显示文件损坏，先停下来保留提示文字，找开发者检查。</p>
+<p><strong>不要关闭 Gatekeeper 或 SIP，不需要给终端、sky五笔开启辅助功能、录屏或完全磁盘访问权限。</strong></p>
+</section>
+
+<section class="section"><h2>2. 先试这几个例子</h2>
+<table><thead><tr><th>键盘上输入</th><th>首选结果</th><th>说明</th></tr></thead><tbody>
+<tr><td><code>wqiy</code>＋空格</td><td>你</td><td>86 五笔单字</td></tr>
+<tr><td><code>wqvb</code>＋空格</td><td>你好</td><td>86 五笔词组</td></tr>
+<tr><td><code>nihao</code>＋空格</td><td>你好</td><td>直接输入拼音</td></tr>
+<tr><td><code>zhongguo</code>＋空格</td><td>中国</td><td>长拼音不被四码截断</td></tr>
+<tr><td><code>nihaoshijie</code>＋空格</td><td>你好世界</td><td>本地拼音组句示例</td></tr>
+<tr><td><code>ni</code>，再按 <code>2</code></td><td>你</td><td>同码时五笔“悄”优先，拼音“你”仍在同页</td></tr>
+<tr><td><code>lvse</code>＋空格</td><td>绿色</td><td>ü 用字母 v</td></tr></tbody></table>
+<p>每个字或词上屏之后，可以马上改用另一种方式。例如先打 <code>wqiy</code>＋空格输出“你”，接着打 <code>hao</code>＋空格输出“好”，不需要切换模式。</p>
+<p><strong>字体稍大一点，仍保持小巧：</strong>高度 48 点，候选字 12 点，下方编码 9 点。普通候选词、顺序和每页 7 项不变。浅色柔白底、深色深蓝灰底、细边框和蓝色渐变高亮。每个普通候选下方显示一个五笔全码（从反查结果选取最长编码）；全部简码、其他编码仍可悬停查看。没有五笔反查结果时显示 macOS 本地生成的拼音参考，ü 写作 v，多音字请以实际读音为准。长词页宽度最多 380 点，横向滚动查看完整词组；用 ↑／↓ 移动高亮也会自动滚动到该项，数字 1～7 照常选词。</p>
+<div class="figure"><img src="data:image/png;base64,@@CANDIDATE_PNG@@" alt="小号原生候选组件：悄、你等各候选下方分别显示 nieg、wqiy 等编码"><div><strong>字在上，编码在下。</strong><p>顶栏只保留输入串和状态，下面横排候选词及各自的编码。点击字或下方编码均可选词。“学习”表示本地学习开启，“不记”表示关闭。−／＝ 仍可翻页。</p><p class="caption">图为本版本原生候选组件配合真实引擎结果生成的预览，不是已安装到系统后的截图。外观随 macOS 明暗模式变化。</p></div></div>
+<p class="note"><strong>“混输”的边界：</strong>同一中文模式同时接受五笔编码和完整拼音，支持逐字／逐词交替。首版不承诺把五笔和拼音任意拼进同一个未上屏编码串（如 <code>wqiyhao</code>）也能正确解析。也不支持双拼、云纠错、专业词库自动下载。</p>
+<h3>框跟着光标走</h3><p>1.1 修正了系统光标接口的索引单位：使用当前输入串内的光标偏移，不再误传整篇文档位置。默认放在光标右下方约 2 点处；右侧超出屏幕时左移，底部放不下时移到上方。如果某个应用不返回有效光标，会尝试输入区起点和系统范围接口；都不可用时只能暂时放在鼠标附近，不保证准确。遇到这种情况，请告诉我应用名称和一张无敏感内容的截图。</p>
+<p><strong>1.2.1 图标修正：</strong>1.2 的菜单Logo在用户机器上显示为黑/白实心块。本版改用18点、1倍/2倍分辨率彩色TIFF，并显式关闭输入源及模式的单色模板配置；实际系统显示仍需安装后验证。候选框左侧Logo、应用图标、候选字号及高度不变。安装后先保存工作，再退出登录并重新登录，让系统重新加载图标。如仍异常，请提供截图，不必删除词库或重置键盘设置。</p>
+<h3>五笔打错了：显示近似候选，不直接替换</h3><p>仅当原输入完全没有正常候选，且是 3～5 个小写英文字母时启用本地近似提示。查找相差一次字母替换、增删或相邻颠倒的 3～4 码五笔词；按基础词频排序、去重，最多显示 7 项。比如 <code>wqiz</code>、<code>wqyi</code>、<code>wqiyz</code> 可找到“你”，但不保证第一项就是你想要的字。</p>
+<p>右上角会标出橙色<strong>“近似 · 选词确认”</strong>，字下面显示建议的正确编码。用空格、数字或鼠标明确选择才上屏；↑／↓ 或 Tab 移动高亮。近似候选只有一页，−／＝ 不翻页。回车保留原码，Esc 取消，切换应用或中英文不擅自提交猜测词。近似选词不学习错误编码。有正常五笔或拼音候选时不干预，也不纠正已经是另一个有效字的错码。没有可靠的单次编辑匹配时仍可能没有候选，不会硬猜。</p>
+</section>
+
+<section class="section"><h2>3. 只需记住这些按键</h2>
+<table><thead><tr><th>按键</th><th>作用</th></tr></thead><tbody>
+<tr><td><kbd>Shift</kbd> 轻按再松开</td><td>中文／英文切换，短暂显示“中 五拼”或“英 ABC”。左右 Shift 均可。</td></tr>
+<tr><td><kbd>Shift</kbd>＋字母／符号</td><td>正常输入大写／符号，不触发中英文切换。</td></tr>
+<tr><td><kbd>空格</kbd></td><td>输入高亮候选，通常是第一项。</td></tr>
+<tr><td><kbd>1</kbd>～<kbd>7</kbd></td><td>选择这一页对应的候选；也可鼠标点击。</td></tr>
+<tr><td><kbd>−</kbd> / <kbd>＝</kbd></td><td>有候选时向前／向后翻页；也支持 Page Up / Page Down。</td></tr>
+<tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>移动候选高亮，再按空格上屏。</td></tr>
+<tr><td><kbd>退格</kbd></td><td>删除一个编码字母。</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>取消这一串编码，不输出文字。</td></tr>
+<tr><td><kbd>回车</kbd></td><td>输出原始英文字母编码，不选中文词。</td></tr>
+</tbody></table>
+<p>打到一半轻按 Shift，会先把没选词的编码按原字母输出，再进入英文。<strong>切换到另一个应用或输入框时，会尝试提交当前候选。</strong>不想提交时先按 Esc。</p>
+<p>中文模式不强制“四码自动上屏”，防止长拼音被截断。输入英文句子、网址、代码时，先轻按 Shift 更稳妥。初始中文模式、Shift 状态按输入会话保存；切换应用后请留意当前模式。</p>
+</section>
+
+<section class="section"><h2>4. 隐私设置：默认不记词</h2>
+<p>sky五笔的输入处理在本机 Rime 引擎中完成。本版本不包含云候选、广告、统计 SDK、账号登录、网络更新器，不读取剪贴板，也不使用全局键盘监听。</p>
+<p><strong>默认：</strong>不会创建个人五笔／拼音学习数据库，不主动保存逐键输入日志。仍会有少量本地设置文件，例如选过哪个方案；macOS 也可能生成系统级崩溃报告。</p>
+<p><strong>想记住常用词：</strong>点右上角输入法菜单 → “本地学习常用词（默认关闭）”，阅读确认提示再启用。学习词和频率只保存在本机；敏感词也可能被记住。</p>
+<p><strong>怎样确认已开启：</strong>菜单项前有勾选，并且打字时候选框右上角显示“学习”。0.1.2 已修复旧版菜单点击可能无响应的问题；若菜单仍显示 0.1.1，保存工作后退出登录再登录。</p>
+<p><strong>怎样试记词：</strong>在“文本编辑”输入 <code>shishi</code>，每次选“事实”并让词上屏，重复几次，再输入同样编码观察排序。它学习的是实际选中、提交的词，不是输入过但按 Esc 取消的字母；不是在剪贴板里放一段文字就会自动学会。五笔与拼音同码时仍保留五笔优先规则，拼音词不保证越过五笔首选。学习不是任意自定义短语编辑器。</p>
+<p><strong>不想继续记：</strong>取消勾选。注意，关闭学习不等于删除旧记录。需要删除时使用同菜单里的“清除本地学习记录…”，确认后会关闭学习并删除sky五笔自己的两个学习库。</p>
+<p class="note">数据位置：<code>~/Library/Application Support/QingWubi</code><br>开关偏好：<code>~/Library/Preferences/org.qingwubi.inputmethod.QingWubi.plist</code><br>清除不会删除系统、搜狗或鼠须管词库，也不会清除 Time Machine、备份软件中已有的副本。文件删除不是安全擦除。</p>
+<p class="warning">“没有上传功能”不是“绝对安全”的证明。本版本未做独立安全审计，也没有给安装后的进程强制加网络隔离；禁止联网的是测试环境。若宿主机已有木马，输入法无法阻止其他恶意程序读取屏幕或窃取数据。</p>
+</section>
+
+<section class="section"><h2>5. 常见问题与卸载</h2>
+<h3>安装后找不到“sky五笔”</h3><p>先确认装在“Input Methods”，而不是普通“应用程序”文件夹。保存工作并退出登录、重新登录；必要时重启。再到“键盘 → 文本输入 → 编辑 → ＋”找。不要同时安装两份。</p>
+<h3>候选词不对，或某个软件不兼容</h3><p>这是测试版，请先切回系统输入法。报告 macOS 版本、应用名称、输入编码和现象即可；不要发送密码、银行卡号或真实敏感业务内容。先在“文本编辑”用上面的无敏感示例复现。</p>
+<h3>感觉没有搜狗聪明</h3><p>首版采用本地基础词库。人名、热词、长句、模糊拼音和自动纠错尚不能与成熟商业输入法等同；没有云端补充。可以自愿打开本地学习来积累常用词，但不能保证识别质量达到搜狗水平。</p>
+<h3>更新和备份</h3><p>没有自动更新功能。更新前先切回系统输入法，保留原版安装包；退出登录后再安装新版本。备份数据时先退出输入法进程，建议退出登录后由另一个账户备份，避免拷到正在写入的数据库。复制整个 QingWubi 数据文件夹到你信任的加密存储。不要直接同步正在使用的数据库。</p>
+<h3>不想用了，怎么卸载？</h3><ol>
+<li>先切回系统自带输入法，并在“键盘 → 文本输入 → 编辑”中移除“sky五笔”（旧版可能显示清五笔）。保存工作并退出登录再登录。</li>
+<li>访达“前往文件夹”，到你采用的安装目录：<code>/Library/Input Methods</code> 或 <code>~/Library/Input Methods</code>。</li>
+<li>只把其中的 <strong>清五笔.app</strong> 移到废纸篓。系统级安装可能需要管理员验证。不要删除整个 Input Methods 文件夹。</li>
+<li>想连个人数据一起去掉，再把 <code>~/Library/Application Support/QingWubi</code> 这个单独文件夹移到废纸篓。不要动其他输入法文件夹。</li>
+</ol><p class="small">废纸篓清空前可恢复。移除应用不清除安装器收据，收据不含输入内容。设置偏好文件可按上方的准确名称单独移到废纸篓。</p>
+</section>
+
+<section class="section"><h2>6. 这个版本验证到了哪里？</h2>
+<p>构建目标是 macOS 13 及以上，提供 arm64 / x86_64 双架构程序。<strong>本次实际测试宿主机是 Apple Silicon、macOS 26.4.1</strong>；未宣称在 macOS 26.6 或 Intel 实机上跑过。</p>
+<ul><li>真实 Rime 引擎测试：五笔、拼音、长拼音、排序、选词、翻页、标点、退格、清除学习和默认不建学习库；在禁止联网的测试沙盒中运行。</li>
+<li>原生按键处理测试：模拟文本客户端，验证 Shift 轻按切换、Shift 组合键不误切换、上屏和取消预编辑。</li>
+<li>本机已编译原生前端，检查应用签名完整性及安装包内容；详细结果见项目的测试报告。</li>
+<li><strong>未完成：</strong>实际系统安装、退出登录后激活，以及 Safari／Chrome／微信／IDE 等真实软件的端到端兼容性和长期稳定性测试。当前没有替你进行这些改变。</li></ul>
+<p>程序使用 <a href="https://github.com/rime/librime">Rime 输入引擎</a>、<a href="https://github.com/rime/rime-wubi">官方 86 五笔词库</a>和<a href="https://github.com/rime/rime-pinyin-simp">简体拼音词库</a>。版本、版权、许可证和词典源文件随应用保留在 Contents/Resources 中。链接只有在你主动点击时才会访问网络，本说明本身没有外部资源。</p>
+</section>
+<footer>sky五笔 1.2 · 2026-10-26 · 独立本地测试构建，不是搜狗或 Rime 官方发行版。<br>安装前先保存工作；初次试用请用无敏感内容。遇到阻拦，不要为安装本软件关闭系统安全机制。</footer>
+</main></body></html>
