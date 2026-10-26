@@ -2,6 +2,7 @@
 build/
 dist/
 macos/Vendor/dist/
+macos/Vendor/version-info.txt
 macos/Vendor/librime-*/
 macos/Vendor/rime-wubi-*/
 macos/Vendor/rime-pinyin-simp-*/

@@ -3,7 +3,7 @@ SetCompressor /SOLID lzma
 !include MUI2.nsh
 !include nsDialogs.nsh
 !include common.nsh
-Name "sky五笔 Windows 0.1.0（测试版）"
+Name "sky五笔 Windows 0.1.0"
 OutFile "${OUTDIR}/sky-wubi-windows-0.1.0-setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\SkyWubi"
 RequestExecutionLevel user
