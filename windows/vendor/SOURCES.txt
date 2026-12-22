@@ -7,3 +7,5 @@ https://github.com/rime/weasel/archive/refs/tags/0.18.0.tar.gz
 The Windows integration uses the original upstream installer. It does not rename
 or re-sign the upstream IME binaries. Upstream source, build instructions and
 dependency references are supplied alongside the release. See shared/licenses.
+
+Source archive SHA256: 328f0c0f20dd72a6d86aa0d0dd595aaa359181fc20c2a57f233c025048d2b49c
