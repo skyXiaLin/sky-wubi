@@ -4,15 +4,15 @@ SetCompressor /SOLID lzma
 !include nsDialogs.nsh
 !include common.nsh
 Name "sky五笔 Windows 1.2.6"
-OutFile "${OUTDIR}/sky-wubi-windows-1.2.6-setup.exe"
+OutFile "${OUTDIR}\sky-wubi-windows-1.2.6-setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\SkyWubi"
 RequestExecutionLevel user
-!define MUI_ICON "${STAGE}/sky-wubi.ico"
-!define MUI_UNICON "${STAGE}/sky-wubi.ico"
+!define MUI_ICON "${STAGE}\sky-wubi.ico"
+!define MUI_UNICON "${STAGE}\sky-wubi.ico"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TEXT "纯五笔／纯拼音／混合输入，内置现代词组与拼音整句，Shift 切换中英文。$\r$\n$\r$\n底座为官方小狼毫 0.18.0；系统输入法列表仍显示“小狼毫”，输入方案名为 sky五笔。$\r$\n$\r$\n目标：Windows 8.1 / 10 / 11，Intel 或 AMD 的 x86/x64。未经全面实机验证。$\r$\n$\r$\n安装器未签名，不要关闭 Windows 安全保护。请先保存工作。"
 !insertmacro MUI_PAGE_WELCOME
-!insertmacro MUI_PAGE_LICENSE "${STAGE}/NOTICE.txt"
+!insertmacro MUI_PAGE_LICENSE "${STAGE}\NOTICE.txt"
 Page custom ConfirmPage ConfirmLeave
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_TEXT "sky五笔配置部署完成。$\r$\n$\r$\n首次安装底座后，请保存工作并注销重登（或重启），在 Windows 输入法列表选择“小狼毫”。$\r$\n$\r$\n基础词库已内置；本地学习默认关闭。中文状态按 Ctrl+反引号或 F4 选择纯五笔、纯拼音、混合输入。开始菜单可开启/关闭学习或恢复原 Rime 配置。$\r$\n$\r$\n本程序不会自动注销或重启。"
@@ -133,17 +133,17 @@ FunctionEnd
 
 Section "sky五笔"
   SetOutPath "$INSTDIR"
-  File "${STAGE}/NOTICE.txt"
-  File "${STAGE}/README.txt"
-  File "${STAGE}/sky-wubi.ico"
-  File "${OUTDIR}/SkyWubi-LearningOn.exe"
-  File "${OUTDIR}/SkyWubi-LearningOff.exe"
-  File "${OUTDIR}/SkyWubi-Restore.exe"
+  File "${STAGE}\NOTICE.txt"
+  File "${STAGE}\README.txt"
+  File "${STAGE}\sky-wubi.ico"
+  File "${OUTDIR}\SkyWubi-LearningOn.exe"
+  File "${OUTDIR}\SkyWubi-LearningOff.exe"
+  File "${OUTDIR}\SkyWubi-Restore.exe"
   SetOutPath "$INSTDIR\Licenses"
-  File "${STAGE}/Licenses/*"
+  File "${STAGE}\Licenses\*"
   ${If} $NeedBase == "1"
     SetOutPath "$INSTDIR\Upstream"
-    File "${VENDOR}/weasel-0.18.0.0-installer.exe"
+    File "${VENDOR}\weasel-0.18.0.0-installer.exe"
     IfSilent silent_base
     ExecShellWait "open" "$INSTDIR\Upstream\weasel-0.18.0.0-installer.exe" "" SW_SHOWNORMAL $0
     Goto base_finished
@@ -182,11 +182,11 @@ base_finished:
   CreateDirectory "$BackupDir"
   CopyFiles /SILENT "${DATA}\*.yaml" "$BackupDir"
   SetOutPath "${DATA}"
-  File "${STAGE}/data/*.yaml"
-  File "${STAGE}/data/*.lua"
-  File /r "${STAGE}/data/lua"
-  File "${STAGE}/data/*.tsv"
-  File "${STAGE}/sky-wubi.ico"
+  File "${STAGE}\data\*.yaml"
+  File "${STAGE}\data\*.lua"
+  File /r "${STAGE}\data\lua"
+  File "${STAGE}\data\*.tsv"
+  File "${STAGE}\sky-wubi.ico"
   WriteRegStr HKCU "${RIMEKEY}" "RimeUserDir" "${DATA}"
   WriteRegStr HKCU "${RIMEKEY}\Updates" "CheckForUpdates" "0"
   ExecWait '"$WeaselRoot\WeaselDeployer.exe" /deploy' $0

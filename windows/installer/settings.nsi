@@ -2,10 +2,10 @@ Unicode true
 SetCompressor /SOLID lzma
 !include common.nsh
 Name "sky五笔·${MODE}"
-OutFile "${OUTDIR}/SkyWubi-${MODE}.exe"
+OutFile "${OUTDIR}\SkyWubi-${MODE}.exe"
 RequestExecutionLevel user
 SilentInstall silent
-Icon "${STAGE}/sky-wubi.ico"
+Icon "${STAGE}\sky-wubi.ico"
 VIProductVersion "1.2.6.0"
 VIAddVersionKey "ProductName" "sky五笔 Windows 配置工具"
 VIAddVersionKey "FileDescription" "sky五笔 ${MODE}"
@@ -47,9 +47,9 @@ apply:
   CopyFiles /SILENT "${DATA}\sky_learning.yaml" "${DATA}\sky_learning.before-settings.yaml"
   SetOutPath "${DATA}"
 !if "${MODE}" == "LearningOn"
-  File /oname=sky_learning.yaml "${STAGE}/config/learning-on.yaml"
+  File /oname=sky_learning.yaml "${STAGE}\config\learning-on.yaml"
 !else
-  File /oname=sky_learning.yaml "${STAGE}/config/learning-off.yaml"
+  File /oname=sky_learning.yaml "${STAGE}\config\learning-off.yaml"
 !endif
   ExecWait '"$WeaselRoot\WeaselDeployer.exe" /deploy' $3
   ${If} $3 != 0
