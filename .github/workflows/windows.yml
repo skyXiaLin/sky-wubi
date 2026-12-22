@@ -34,7 +34,13 @@ jobs:
             Get-Process | Where-Object { $_.ProcessName -match 'Weasel|SkyWubi|setup|inst' } | Select-Object ProcessName,Id,MainWindowTitle
             throw 'Offline installer did not exit within five minutes'
           }
-          if ($p.ExitCode -ne 0) { throw "Suite installation failed: $($p.ExitCode)" }
+          if ($p.ExitCode -ne 0) {
+            Get-Content "$env:TEMP\sky-wubi-install-status.txt" -ErrorAction SilentlyContinue
+            Get-ChildItem "$env:APPDATA\SkyWubi" -Recurse -ErrorAction SilentlyContinue | Select-Object FullName,Length
+            Get-ItemProperty 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Rime\Weasel' -ErrorAction SilentlyContinue
+            Get-ChildItem $env:TEMP -Filter 'rime*' -ErrorAction SilentlyContinue | Select-Object FullName
+            throw "Suite installation failed: $($p.ExitCode)"
+          }
           $key = 'Registry::HKEY_CURRENT_USER\Software\Rime\Weasel'
           $data = (Get-ItemProperty $key).RimeUserDir
           if ($data -ne "$env:APPDATA\SkyWubi") { throw 'Wrong user directory' }

@@ -32,6 +32,11 @@ Var PreviousUserDir
 Var HadUpdate
 Var PreviousUpdate
 Var BackupDir
+!macro InstallStage TEXT
+  FileOpen $9 "$TEMP\sky-wubi-install-status.txt" w
+  FileWrite $9 "${TEXT}$\r$\n"
+  FileClose $9
+!macroend
 
 Function RollbackCurrent
   ; Restore this installation's snapshot, not the historical pre-Sky directory.
@@ -51,6 +56,7 @@ Function RollbackCurrent
 FunctionEnd
 
 Function .onInit
+  !insertmacro InstallStage "initializing"
   ${IfNot} ${AtLeastWin8.1}
     MessageBox MB_OK|MB_ICONSTOP "此版本要求 Windows 8.1 或更新系统；Windows 7/8 不受支持。" /SD IDOK
     SetErrorLevel 1
@@ -142,6 +148,7 @@ Section "sky五笔"
   SetOutPath "$INSTDIR\Licenses"
   File "${STAGE}\Licenses\*"
   ${If} $NeedBase == "1"
+    !insertmacro InstallStage "installing-upstream-base"
     SetOutPath "$INSTDIR\Upstream"
     File "${VENDOR}\weasel-0.18.0.0-installer.exe"
     IfSilent silent_base
@@ -150,6 +157,7 @@ Section "sky五笔"
 silent_base:
     ExecShellWait "open" "$INSTDIR\Upstream\weasel-0.18.0.0-installer.exe" "/S" SW_SHOWNORMAL $0
 base_finished:
+    !insertmacro InstallStage "upstream-exit=$0"
     ${If} $0 != 0
       MessageBox MB_OK|MB_ICONSTOP "底座安装未成功或已取消，未切换 sky五笔配置。" /SD IDOK
       SetErrorLevel 1
@@ -158,6 +166,7 @@ base_finished:
     Call FindWeasel
   ${EndIf}
   ${If} $WeaselRoot == ""
+    !insertmacro InstallStage "upstream-base-not-found"
     MessageBox MB_OK|MB_ICONSTOP "未检测到完整的小狼毫安装；配置未切换。" /SD IDOK
     SetErrorLevel 1
     Abort
@@ -190,6 +199,7 @@ base_finished:
   WriteRegStr HKCU "${RIMEKEY}" "RimeUserDir" "${DATA}"
   WriteRegStr HKCU "${RIMEKEY}\Updates" "CheckForUpdates" "0"
   ExecWait '"$WeaselRoot\WeaselDeployer.exe" /deploy' $0
+  !insertmacro InstallStage "deploy-exit=$0"
   ${If} $0 != 0
     Call RollbackCurrent
     MessageBox MB_OK|MB_ICONSTOP "sky五笔部署失败，已尝试恢复原用户目录。数据和备份均保留，请检查部署日志。" /SD IDOK
@@ -203,6 +213,7 @@ base_finished:
   IfFileExists "${DATA}\build\pinyin_simp.table.bin" 0 deploy_missing
   Exec '"$WeaselRoot\WeaselServer.exe"'
   WriteINIStr "${STATE}" "sky" "version" "1.2.6"
+  !insertmacro InstallStage "complete"
   WriteUninstaller "$INSTDIR\Uninstall-SkyWubi.exe"
   CreateDirectory "$SMPROGRAMS\sky五笔"
   CreateShortCut "$SMPROGRAMS\sky五笔\使用说明.lnk" "$INSTDIR\README.txt"
@@ -219,6 +230,7 @@ unsafe_destination:
   SetErrorLevel 1
   Abort
 deploy_missing:
+  !insertmacro InstallStage "deployed-files-missing"
   Call RollbackCurrent
   MessageBox MB_OK|MB_ICONSTOP "未生成完整词库，已尝试恢复原 Rime 用户目录。不要把这次安装视为成功。" /SD IDOK
   SetErrorLevel 1
