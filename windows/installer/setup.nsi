@@ -51,6 +51,7 @@ Function RollbackCurrent
   ${Else}
     DeleteRegValue HKCU "${RIMEKEY}\Updates" "CheckForUpdates"
   ${EndIf}
+  Call InvalidateSchemas
   ExecWait '"$WeaselRoot\WeaselDeployer.exe" /deploy'
   Exec '"$WeaselRoot\WeaselServer.exe"'
 FunctionEnd
@@ -209,6 +210,7 @@ base_finished:
   File "${STAGE}\sky-wubi.ico"
   WriteRegStr HKCU "${RIMEKEY}" "RimeUserDir" "${DATA}"
   WriteRegStr HKCU "${RIMEKEY}\Updates" "CheckForUpdates" "0"
+  Call InvalidateSchemas
   ExecWait '"$WeaselRoot\WeaselDeployer.exe" /deploy' $0
   !insertmacro InstallStage "deploy-exit=$0"
   ${If} $0 != 0

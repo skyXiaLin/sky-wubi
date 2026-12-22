@@ -143,7 +143,10 @@ int main(int argc, char** argv) {
      <<"\n  translator/max_phrase_length: 10\n  pinyin/enable_user_dict: "<<flag<<"\n";
   };
   for(bool enabled:{true,false}) {
-    write_learning(enabled);api->initialize(&traits);api->start_maintenance(True);api->join_maintenance_thread();
+    write_learning(enabled);
+    for(const char* name:{"qingwubi","qingwubi_learn","qing_wubi_only","qing_wubi_only_learn","qing_pinyin_only","qing_pinyin_only_learn"})
+      std::filesystem::remove(std::filesystem::path(argv[3])/"build"/(std::string(name)+".schema.yaml"));
+    api->initialize(&traits);api->start_maintenance(True);api->join_maintenance_thread();
     session=api->create_session();
     RimeSchemaList list={};
     bool listed=api->get_schema_list(&list);

@@ -51,9 +51,11 @@ apply:
 !else
   File /oname=sky_learning.yaml "${STAGE}\config\learning-off.yaml"
 !endif
+  Call InvalidateSchemas
   ExecWait '"$WeaselRoot\WeaselDeployer.exe" /deploy' $3
   ${If} $3 != 0
     CopyFiles /SILENT "${DATA}\sky_learning.before-settings.yaml" "${DATA}\sky_learning.yaml"
+    Call InvalidateSchemas
     ExecWait '"$WeaselRoot\WeaselDeployer.exe" /deploy'
     Exec '"$WeaselRoot\WeaselServer.exe"'
     MessageBox MB_OK|MB_ICONSTOP "部署失败，已尝试恢复原配置。请检查小狼毫部署日志；不要公开包含私人内容的日志。"

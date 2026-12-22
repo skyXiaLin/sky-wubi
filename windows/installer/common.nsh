@@ -8,6 +8,17 @@
 !define RIMEKEY "Software\Rime\Weasel"
 Var WeaselRoot
 
+Function InvalidateSchemas
+  ; Windows timestamps may have one-second resolution. Rebuild only our
+  ; compiled configs after a settings change; keep dictionary binaries/DBs.
+  Delete "${DATA}\build\qingwubi.schema.yaml"
+  Delete "${DATA}\build\qingwubi_learn.schema.yaml"
+  Delete "${DATA}\build\qing_wubi_only.schema.yaml"
+  Delete "${DATA}\build\qing_wubi_only_learn.schema.yaml"
+  Delete "${DATA}\build\qing_pinyin_only.schema.yaml"
+  Delete "${DATA}\build\qing_pinyin_only_learn.schema.yaml"
+FunctionEnd
+
 Function FindWeasel
   SetRegView 32
   ReadRegStr $WeaselRoot HKLM "${RIMEKEY}" "WeaselRoot"
