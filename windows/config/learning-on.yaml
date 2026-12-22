@@ -1,0 +1,6 @@
+patch:
+  translator/enable_user_dict: true
+  translator/enable_encoder: true
+  translator/encode_commit_history: true
+  translator/max_phrase_length: 10
+  pinyin/enable_user_dict: true

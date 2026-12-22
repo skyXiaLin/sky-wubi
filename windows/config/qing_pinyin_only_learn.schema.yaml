@@ -1,0 +1,9 @@
+__include: qing_pinyin_only.schema:/
+schema:
+  schema_id: qing_pinyin_only_learn
+  name: sky五笔·纯拼音·本地学习
+  version: '1.2.6'
+__patch:
+  schema/schema_id: qing_pinyin_only_learn
+  schema/name: sky五笔·纯拼音·本地学习
+  pinyin/enable_user_dict: true

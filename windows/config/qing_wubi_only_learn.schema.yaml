@@ -1,0 +1,12 @@
+__include: qing_wubi_only.schema:/
+schema:
+  schema_id: qing_wubi_only_learn
+  name: sky五笔·纯五笔·本地学习
+  version: '1.2.6'
+__patch:
+  schema/schema_id: qing_wubi_only_learn
+  schema/name: sky五笔·纯五笔·本地学习
+  translator/enable_user_dict: true
+  translator/enable_encoder: true
+  translator/encode_commit_history: true
+  translator/max_phrase_length: 10

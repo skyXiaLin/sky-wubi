@@ -6,10 +6,10 @@ OutFile "${OUTDIR}/SkyWubi-${MODE}.exe"
 RequestExecutionLevel user
 SilentInstall silent
 Icon "${STAGE}/sky-wubi.ico"
-VIProductVersion "0.1.0.0"
+VIProductVersion "1.2.6.0"
 VIAddVersionKey "ProductName" "sky五笔 Windows 配置工具"
 VIAddVersionKey "FileDescription" "sky五笔 ${MODE}"
-VIAddVersionKey "FileVersion" "0.1.0"
+VIAddVersionKey "FileVersion" "1.2.6"
 VIAddVersionKey "LegalCopyright" "MIT; Rime/Weasel retain their licenses"
 
 Section
@@ -44,16 +44,16 @@ apply:
 !if "${MODE}" == "Restore"
   !insertmacro RestoreRegistry "settings"
 !else
-  CopyFiles /SILENT "${DATA}\default.yaml" "${DATA}\default.before-settings.yaml"
+  CopyFiles /SILENT "${DATA}\sky_learning.yaml" "${DATA}\sky_learning.before-settings.yaml"
   SetOutPath "${DATA}"
 !if "${MODE}" == "LearningOn"
-  File /oname=default.yaml "${STAGE}/config/default-on.yaml"
+  File /oname=sky_learning.yaml "${STAGE}/config/learning-on.yaml"
 !else
-  File /oname=default.yaml "${STAGE}/config/default-off.yaml"
+  File /oname=sky_learning.yaml "${STAGE}/config/learning-off.yaml"
 !endif
   ExecWait '"$WeaselRoot\WeaselDeployer.exe" /deploy' $3
   ${If} $3 != 0
-    CopyFiles /SILENT "${DATA}\default.before-settings.yaml" "${DATA}\default.yaml"
+    CopyFiles /SILENT "${DATA}\sky_learning.before-settings.yaml" "${DATA}\sky_learning.yaml"
     ExecWait '"$WeaselRoot\WeaselDeployer.exe" /deploy'
     Exec '"$WeaselRoot\WeaselServer.exe"'
     MessageBox MB_OK|MB_ICONSTOP "部署失败，已尝试恢复原配置。请检查小狼毫部署日志；不要公开包含私人内容的日志。"

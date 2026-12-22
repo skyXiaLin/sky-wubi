@@ -24,6 +24,8 @@ translator:
   dictionary: wubi86
   prism: wubi86
   initial_quality: 5
+  # Missing three-key prefixes are completed by the front end only when both
+  # exact Wubi and Pinyin return no candidates; keep mixed-input ordering.
   enable_completion: false
   enable_sentence: false
   enable_user_dict: false
@@ -35,6 +37,9 @@ pinyin:
   initial_quality: 0
   enable_completion: true
   enable_sentence: true
+  # Keep several complete sentences available before prefix-only words.
+  max_sentences: 3
+  sentence_cutoff_threshold: 0.2
   enable_user_dict: false
   spelling_hints: 0
 wubi_hint:

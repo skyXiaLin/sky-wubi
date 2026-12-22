@@ -1,0 +1,9 @@
+__include: qingwubi.schema:/
+schema:
+  schema_id: qing_wubi_only
+  name: sky五笔·纯五笔
+  version: '1.2.6'
+__patch:
+  schema/schema_id: qing_wubi_only
+  schema/name: sky五笔·纯五笔
+  engine/translators: [punct_translator, table_translator]

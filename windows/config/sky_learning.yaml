@@ -1,0 +1,7 @@
+# Public setting only; no input data. Replaced by the explicit learning tool.
+patch:
+  translator/enable_user_dict: false
+  translator/enable_encoder: false
+  translator/encode_commit_history: false
+  translator/max_phrase_length: 10
+  pinyin/enable_user_dict: false

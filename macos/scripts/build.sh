@@ -12,8 +12,10 @@ DATA="$RELEASE/data"
 APP="$RELEASE/stage/Library/Input Methods/清五笔.app"
 mkdir -p "$DATA/build" "$RELEASE/deploy-user" "$APP/Contents/MacOS" "$APP/Contents/Frameworks" "$APP/Contents/Resources/zh_CN.lproj" "$APP/Contents/Resources/en.lproj"
 cp Resources/Rime/*.yaml "$DATA/"
-cp Vendor/rime-wubi-152a0d3f3efe40cae216d1e3b338242446848d07/wubi86.dict.yaml "$DATA/"
-cp Vendor/rime-pinyin-simp-0c6861ef7420ee780270ca6d993d18d4101049d0/pinyin_simp.dict.yaml "$DATA/"
+python3 ../shared/dictionaries/stage_dictionaries.py \
+    --wubi Vendor/rime-wubi-152a0d3f3efe40cae216d1e3b338242446848d07/wubi86.dict.yaml \
+    --pinyin Vendor/rime-pinyin-simp-0c6861ef7420ee780270ca6d993d18d4101049d0/pinyin_simp.dict.yaml \
+    --output "$DATA"
 DYLD_LIBRARY_PATH="$ROOT/Vendor/dist/lib" Vendor/dist/bin/rime_deployer --build "$RELEASE/deploy-user" "$DATA" "$DATA/build"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp Resources/InfoPlist.strings "$APP/Contents/Resources/zh_CN.lproj/InfoPlist.strings"
@@ -39,9 +41,9 @@ codesign --verify --deep --strict --verbose=2 "$APP"
 pkgbuild --analyze --root "$RELEASE/stage" "$RELEASE/components.plist"
 /usr/libexec/PlistBuddy -c 'Set :0:BundleIsRelocatable false' "$RELEASE/components.plist"
 pkgbuild --root "$RELEASE/stage" --component-plist "$RELEASE/components.plist" \
-    --identifier org.qingwubi.pkg --version 1.2.1 --install-location / \
-    "$ROOT/dist/sky五笔-1.2.1-Universal.pkg"
-ditto -c -k --keepParent "$APP" "$ROOT/dist/sky五笔-1.2.1-免管理员手动安装.zip"
+    --identifier org.qingwubi.pkg --version 1.2.6 --install-location / \
+    "$ROOT/dist/sky五笔-1.2.6-Universal.pkg"
+ditto -c -k --keepParent "$APP" "$ROOT/dist/sky五笔-1.2.6-免管理员手动安装.zip"
 cp Resources/使用说明.html dist/使用说明.html
 shasum -a 256 dist/*.pkg dist/*手动安装.zip > dist/SHA256SUMS.txt
 echo "APP=$APP"

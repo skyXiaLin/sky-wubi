@@ -92,6 +92,13 @@ int main(int argc,const char **argv) {
         }
         buttons=(id)candidateScroll(window).documentView.subviews;
         check(badge && [buttons[0].toolTip containsString:@"wqiz → wqiy"],@"近似候选明确标记并保留错码到正确码的提示");
+        [panel showSnapshot:@{@"input":@"tht",@"candidates":@[@{@"text":@"怎么",@"comment":@"〔五笔 thtc〕",@"correction":@"thtc"}],@"highlighted":@0,@"page":@0,@"nearby":@YES,@"completion":@YES} caret:NSMakeRect(50,650,1,20) learning:NO];
+        BOOL completionBadge=NO;
+        for (NSView *view in window.contentView.subviews) {
+            if ([view isKindOfClass:NSTextField.class]) completionBadge |= [[(NSTextField *)view stringValue] containsString:@"补全"];
+        }
+        buttons=(id)candidateScroll(window).documentView.subviews;
+        check(completionBadge && [buttons[0].toolTip containsString:@"补全：tht → thtc"] && ![buttons[0].toolTip containsString:@"近似"],@"真实前缀补全与错码建议显示不同标签");
         [panel hide];
         NSRect visible=NSMakeRect(0,0,1200,800);
         NSRect placed=QWPanelFrameNearCaret(NSMakeRect(300,420,1,18),NSMakeSize(240,48),visible);

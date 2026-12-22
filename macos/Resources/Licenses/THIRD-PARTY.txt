@@ -14,12 +14,19 @@ https://github.com/rime/librime/releases/download/1.17.0/rime-33e7814-macOS-univ
 
 五笔：rime-wubi，LGPL-3.0（wubi-LGPL-3.0.txt 及 GPL-3.0.txt）
 https://github.com/rime/rime-wubi/tree/152a0d3f3efe40cae216d1e3b338242446848d07
-未修改原始 wubi86.dict.yaml；它随应用放在 Contents/Resources/Rime 中。
+Vendor 原始 wubi86.dict.yaml 未修改；1.2.3 在构建副本末尾追加公共词组，
+原始条目、词频及署名不变；构建副本随应用放在 Contents/Resources/Rime 中。
 码表作者与贡献者署名保留在词典原文件头部；原始来源包括极点五笔码表。
 
 拼音：rime-pinyin-simp，Apache-2.0（pinyin-Apache-2.0.txt）
 https://github.com/rime/rime-pinyin-simp/tree/0c6861ef7420ee780270ca6d993d18d4101049d0
-源自 Android 开源拼音输入法词库。原始 pinyin_simp.dict.yaml 未修改，随应用保留。
+源自 Android 开源拼音输入法词库。Vendor 中原始 pinyin_simp.dict.yaml 未修改。
+sky五笔 1.2.2 在随应用的构建副本头部新增 import_tables，词条正文保持原样，
+用于导入随包的 sky_pinyin_extra.dict.yaml 补充词库（原创 MIT）。
+1.2.3 在构建副本末尾追加缺失的公共现代词和连接短语，原条目及词频不变。
+公共词组及拼音人工整理：shared/dictionaries/modern_phrases.tsv（MIT）。
+1.2.4 另补充 shared/dictionaries/pinyin_phrases.tsv 的公共口语搭配（MIT），
+仅在构建副本追加缺失词条，保留原词频。
 两个词库均可修改后重新编译，步骤见项目 README.md；没有禁止修改/调试的限制。
 
 官方 librime 构建依赖（按 1.17.0 源码子模块记录，许可随附）：

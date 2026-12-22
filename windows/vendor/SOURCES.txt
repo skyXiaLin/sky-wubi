@@ -1,8 +1,8 @@
-Weasel 0.17.4 (GPL-3.0), unmodified upstream installer
-Source commit: 9cc96e20dc71b80876b12f689bb5863c76c2a7ed
-https://github.com/rime/weasel/releases/download/0.17.4/weasel-0.17.4.0-installer.exe
-SHA256 cf509534a8f5f8af9c98ed7cbb8f135439f145a8cbe7e50ede42bb5b5ab45c29
-https://github.com/rime/weasel/archive/refs/tags/0.17.4.tar.gz
+Weasel 0.18.0 (GPL-3.0), unmodified upstream installer
+Source commit: 4a21139c6cbd7157da36e404369e9ab596b931e6
+https://github.com/rime/weasel/releases/download/0.18.0/weasel-0.18.0.0-installer.exe
+SHA256 f2eebdc008df4516a3392fb581885974a1af4a66aef8609bbdc9f7910b9943a8
+https://github.com/rime/weasel/archive/refs/tags/0.18.0.tar.gz
 
 The Windows integration uses the original upstream installer. It does not rename
 or re-sign the upstream IME binaries. Upstream source, build instructions and

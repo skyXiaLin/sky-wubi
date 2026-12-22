@@ -2,6 +2,10 @@ config_version: '1.0'
 schema_list:
   - schema: qingwubi
   - schema: qingwubi_learn
+  - schema: qing_wubi_only
+  - schema: qing_wubi_only_learn
+  - schema: qing_pinyin_only
+  - schema: qing_pinyin_only_learn
 menu:
   page_size: 7
 switcher:

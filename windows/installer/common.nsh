@@ -2,6 +2,7 @@
 !include FileFunc.nsh
 !include x64.nsh
 !include WinVer.nsh
+!include WordFunc.nsh
 !define DATA "$APPDATA\SkyWubi"
 !define STATE "${DATA}\sky-wubi-state.ini"
 !define RIMEKEY "Software\Rime\Weasel"

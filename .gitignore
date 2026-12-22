@@ -1,4 +1,6 @@
 .DS_Store
+__pycache__/
+*.pyc
 build/
 dist/
 macos/Vendor/dist/
@@ -8,6 +10,7 @@ macos/Vendor/rime-wubi-*/
 macos/Vendor/rime-pinyin-simp-*/
 windows/vendor/*.exe
 windows/vendor/*.tar.gz
+windows/vendor/inspect*/
 windows/stage/
 *.userdb/
 *.userdb.txt

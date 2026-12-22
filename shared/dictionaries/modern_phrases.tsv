@@ -1,0 +1,295 @@
+# sky五笔公共补充词组，MIT。词条和读音人工整理，不包含个人输入记录。
+# 词条<TAB>逐字拼音；只补缺失词条，不覆盖基础词库的已有词频。
+# 科技、互联网与办公
+人工智能	ren gong zhi neng
+生成式人工智能	sheng cheng shi ren gong zhi neng
+大模型	da mo xing
+语言模型	yu yan mo xing
+大语言模型	da yu yan mo xing
+多模态	duo mo tai
+智能体	zhi neng ti
+提示词	ti shi ci
+机器学习	ji qi xue xi
+深度学习	shen du xue xi
+强化学习	qiang hua xue xi
+自然语言处理	zi ran yu yan chu li
+知识库	zhi shi ku
+知识图谱	zhi shi tu pu
+检索增强生成	jian suo zeng qiang sheng cheng
+向量数据库	xiang liang shu ju ku
+模型训练	mo xing xun lian
+模型推理	mo xing tui li
+模型微调	mo xing wei tiao
+模型部署	mo xing bu shu
+数据标注	shu ju biao zhu
+数据清洗	shu ju qing xi
+算力	suan li
+云计算	yun ji suan
+云服务	yun fu wu
+云原生	yun yuan sheng
+边缘计算	bian yuan ji suan
+开源模型	kai yuan mo xing
+开源社区	kai yuan she qu
+代码生成	dai ma sheng cheng
+智能助手	zhi neng zhu shou
+人工智能助手	ren gong zhi neng zhu shou
+数字化	shu zi hua
+数字化转型	shu zi hua zhuan xing
+数字经济	shu zi jing ji
+数字人民币	shu zi ren min bi
+数字资产	shu zi zi chan
+数据治理	shu ju zhi li
+数据安全	shu ju an quan
+隐私保护	yin si bao hu
+信息安全	xin xi an quan
+网络安全	wang luo an quan
+网络诈骗	wang luo zha pian
+电信诈骗	dian xin zha pian
+反诈	fan zha
+双重验证	shuang chong yan zheng
+人脸识别	ren lian shi bie
+语音识别	yu yin shi bie
+自动驾驶	zi dong jia shi
+辅助驾驶	fu zhu jia shi
+智能驾驶	zhi neng jia shi
+新能源汽车	xin neng yuan qi che
+充电桩	chong dian zhuang
+储能	chu neng
+光伏	guang fu
+低空经济	di kong jing ji
+无人机	wu ren ji
+具身智能	ju shen zhi neng
+人形机器人	ren xing ji qi ren
+智慧城市	zhi hui cheng shi
+物联网	wu lian wang
+区块链	qu kuai lian
+智能合约	zhi neng he yue
+远程办公	yuan cheng ban gong
+居家办公	ju jia ban gong
+在线会议	zai xian hui yi
+视频会议	shi pin hui yi
+共享文档	gong xiang wen dang
+协同办公	xie tong ban gong
+工作流	gong zuo liu
+自动化流程	zi dong hua liu cheng
+用户体验	yong hu ti yan
+产品经理	chan pin jing li
+需求文档	xu qiu wen dang
+需求分析	xu qiu fen xi
+需求评审	xu qiu ping shen
+版本迭代	ban ben die dai
+灰度发布	hui du fa bu
+回归测试	hui gui ce shi
+接口文档	jie kou wen dang
+接口对接	jie kou dui jie
+性能优化	xing neng you hua
+故障排查	gu zhang pai cha
+问题复现	wen ti fu xian
+代码审查	dai ma shen cha
+持续集成	chi xu ji cheng
+持续交付	chi xu jiao fu
+项目复盘	xiang mu fu pan
+复盘总结	fu pan zong jie
+待办事项	dai ban shi xiang
+会议纪要	hui yi ji yao
+进度同步	jin du tong bu
+跨部门协作	kua bu men xie zuo
+# 内容、营销与消费
+短视频	duan shi pin
+直播带货	zhi bo dai huo
+直播间	zhi bo jian
+电商直播	dian shang zhi bo
+跨境电商	kua jing dian shang
+社交电商	she jiao dian shang
+内容创作	nei rong chuang zuo
+内容创作者	nei rong chuang zuo zhe
+内容运营	nei rong yun ying
+新媒体	xin mei ti
+自媒体	zi mei ti
+全媒体	quan mei ti
+社交媒体	she jiao mei ti
+社交平台	she jiao ping tai
+社群运营	she qun yun ying
+私域流量	si yu liu liang
+公域流量	gong yu liu liang
+流量变现	liu liang bian xian
+流量入口	liu liang ru kou
+精准营销	jing zhun ying xiao
+数字营销	shu zi ying xiao
+广告投放	guang gao tou fang
+效果广告	xiao guo guang gao
+品牌曝光	pin pai bao guang
+品牌联名	pin pai lian ming
+用户画像	yong hu hua xiang
+用户增长	yong hu zeng zhang
+用户留存	yong hu liu cun
+活跃用户	huo yue yong hu
+转化率	zhuan hua lv
+点击率	dian ji lv
+曝光量	bao guang liang
+获客成本	huo ke cheng ben
+用户生命周期	yong hu sheng ming zhou qi
+归因分析	gui yin fen xi
+数据看板	shu ju kan ban
+数据分析	shu ju fen xi
+埋点	mai dian
+种草	zhong cao
+拔草	ba cao
+打卡	da ka
+探店	tan dian
+网红	wang hong
+网红经济	wang hong jing ji
+粉丝经济	fen si jing ji
+注意力经济	zhu yi li jing ji
+情绪消费	qing xu xiao fei
+即时零售	ji shi ling shou
+本地生活	ben di sheng huo
+到店消费	dao dian xiao fei
+以旧换新	yi jiu huan xin
+消费降级	xiao fei jiang ji
+消费升级	xiao fei sheng ji
+性价比	xing jia bi
+质价比	zhi jia bi
+预制菜	yu zhi cai
+外卖骑手	wai mai qi shou
+快递驿站	kuai di yi zhan
+新能源汽车充电桩	xin neng yuan qi che chong dian zhuang
+# 社会生活与常见新表达
+内卷	nei juan
+躺平	tang ping
+摆烂	bai lan
+破防	po fang
+上头	shang tou
+下头	xia tou
+社恐	she kong
+社牛	she niu
+搭子	da zi
+饭搭子	fan da zi
+电子榨菜	dian zi zha cai
+情绪价值	qing xu jia zhi
+情绪稳定	qing xu wen ding
+情绪管理	qing xu guan li
+松弛感	song chi gan
+边界感	bian jie gan
+钝感力	dun gan li
+仪式感	yi shi gan
+氛围感	fen wei gan
+获得感	huo de gan
+幸福感	xing fu gan
+存在感	cun zai gan
+认同感	ren tong gan
+反差感	fan cha gan
+代入感	dai ru gan
+烟火气	yan huo qi
+接地气	jie di qi
+人间清醒	ren jian qing xing
+长期主义	chang qi zhu yi
+终身学习	zhong shen xue xi
+认知升级	ren zhi sheng ji
+信息差	xin xi cha
+信息茧房	xin xi jian fang
+认知偏差	ren zhi pian cha
+注意力	zhu yi li
+执行力	zhi xing li
+自驱力	zi qu li
+职场新人	zhi chang xin ren
+职场边界	zhi chang bian jie
+灵活就业	ling huo jiu ye
+新就业形态	xin jiu ye xing tai
+副业	fu ye
+斜杠青年	xie gang qing nian
+银发经济	yin fa jing ji
+适老化	shi lao hua
+养老服务	yang lao fu wu
+育儿补贴	yu er bu tie
+托育服务	tuo yu fu wu
+乡村振兴	xiang cun zhen xing
+共同富裕	gong tong fu yu
+高质量发展	gao zhi liang fa zhan
+新质生产力	xin zhi sheng chan li
+绿色低碳	lv se di tan
+碳中和	tan zhong he
+碳达峰	tan da feng
+可持续发展	ke chi xu fa zhan
+文旅融合	wen lv rong he
+非遗	fei yi
+城市漫步	cheng shi man bu
+特种兵旅游	te zhong bing lv you
+反向旅游	fan xiang lv you
+沉浸式	chen jin shi
+沉浸式体验	chen jin shi ti yan
+无障碍	wu zhang ai
+无障碍设施	wu zhang ai she shi
+# 连接、转折与办公常用短语
+与此同时	yu ci tong shi
+换句话说	huan ju hua shuo
+换言之	huan yan zhi
+总而言之	zong er yan zhi
+总的来说	zong de lai shuo
+综上所述	zong shang suo shu
+除此之外	chu ci zhi wai
+不仅如此	bu jin ru ci
+相对而言	xiang dui er yan
+相比之下	xiang bi zhi xia
+具体来说	ju ti lai shuo
+具体而言	ju ti er yan
+一般来说	yi ban lai shuo
+通常情况下	tong chang qing kuang xia
+在此基础上	zai ci ji chu shang
+从某种程度上	cong mou zhong cheng du shang
+从长远来看	cong chang yuan lai kan
+从目前来看	cong mu qian lai kan
+截至目前	jie zhi mu qian
+到目前为止	dao mu qian wei zhi
+举个例子	ju ge li zi
+举例来说	ju li lai shuo
+比如说	bi ru shuo
+也就是说	ye jiu shi shuo
+也正因为如此	ye zheng yin wei ru ci
+正因如此	zheng yin ru ci
+即便如此	ji bian ru ci
+尽管如此	jin guan ru ci
+话虽如此	hua sui ru ci
+无论如何	wu lun ru he
+不管怎样	bu guan zen yang
+一方面	yi fang mian
+另一方面	ling yi fang mian
+值得一提的是	zhi de yi ti de shi
+需要注意的是	xu yao zhu yi de shi
+不得不说	bu de bu shuo
+说到底	shuo dao di
+归根结底	gui gen jie di
+有一说一	you yi shuo yi
+实话实说	shi hua shi shuo
+说实话	shuo shi hua
+说白了	shuo bai le
+简单来说	jian dan lai shuo
+简单说一下	jian dan shuo yi xia
+没问题	mei wen ti
+没关系	mei guan xi
+辛苦了	xin ku le
+麻烦你了	ma fan ni le
+感谢支持	gan xie zhi chi
+感谢理解	gan xie li jie
+收到谢谢	shou dao xie xie
+稍等一下	shao deng yi xia
+稍后回复	shao hou hui fu
+方便的时候	fang bian de shi hou
+有空的时候	you kong de shi hou
+请查收	qing cha shou
+请确认	qing que ren
+请稍等	qing shao deng
+请及时反馈	qing ji shi fan kui
+及时沟通	ji shi gou tong
+保持联系	bao chi lian xi
+后续跟进	hou xu gen jin
+持续跟进	chi xu gen jin
+尽快处理	jin kuai chu li
+尽快回复	jin kuai hui fu
+按时完成	an shi wan cheng
+具体情况	ju ti qing kuang
+实际情况	shi ji qing kuang
+根据实际情况	gen ju shi ji qing kuang
+如有问题	ru you wen ti
+如有需要	ru you xu yao
+欢迎反馈	huan ying fan kui

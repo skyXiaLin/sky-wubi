@@ -163,7 +163,7 @@ static NSString *QWCompactCode(NSDictionary *item) {
             attributes:@{NSFontAttributeName:[NSFont monospacedSystemFontOfSize:9 weight:NSFontWeightRegular],NSForegroundColorAttributeName:hintColor}];
         NSString *fullHint=[item[@"comment"] length] ? item[@"comment"] : [@"拼音参考（多音字以实际读音为准）：" stringByAppendingString:code];
         button.toolTip = [NSString stringWithFormat:@"%@ %@%@", item[@"text"], fullHint,
-            [snapshot[@"nearby"] boolValue] ? [NSString stringWithFormat:@" · 近似：%@ → %@",snapshot[@"input"],item[@"correction"]] : @""];
+            [snapshot[@"nearby"] boolValue] ? [NSString stringWithFormat:@" · %@：%@ → %@",[snapshot[@"completion"] boolValue] ? @"补全" : @"近似",snapshot[@"input"],item[@"correction"]] : @""];
         CGFloat itemWidth = ceil(MAX(button.wordLabel.size.width,button.codeLabel.size.width)) + 11;
         button.frame = NSMakeRect(nextX,1,itemWidth,28);
         nextX += itemWidth + 1;
@@ -215,13 +215,14 @@ static NSString *QWCompactCode(NSDictionary *item) {
         [row scrollRectToVisible:target];
     }
     BOOL nearby=[snapshot[@"nearby"] boolValue];
-    NSString *statusText = nearby ? @"近似 · 选词确认" : [NSString stringWithFormat:@"%@ · %ld  −/＝",learning ? @"学习" : @"不记",(long)[snapshot[@"page"] integerValue]+1];
+    BOOL completion=[snapshot[@"completion"] boolValue];
+    NSString *statusText = nearby ? (completion ? @"补全 · 选词确认" : @"近似 · 选词确认") : [NSString stringWithFormat:@"%@ · %ld  −/＝",learning ? @"学习" : @"不记",(long)[snapshot[@"page"] integerValue]+1];
     NSTextField *status = [NSTextField labelWithString:statusText];
     status.font = [NSFont systemFontOfSize:9];
     status.textColor = nearby ? NSColor.systemOrangeColor : NSColor.secondaryLabelColor;
     status.alignment = NSTextAlignmentRight;
     status.frame = NSMakeRect(width-75,33,70,13);
-    status.toolTip = nearby ? @"原编码无候选：仅提示相差一次编辑的五笔词，空格/数字/点击确认；回车输出原码，Esc取消，不学习错码。" : (learning ? @"86五笔＋拼音 · 本地学习已开启 · −/＝翻页" : @"86五笔＋拼音 · 本地学习已关闭 · −/＝翻页");
+    status.toolTip = nearby ? (completion ? @"原编码无候选：按三键前缀补全四码五笔词，按词频排序；空格/数字/点击确认，回车输出原码，Esc取消，不学习补全码。" : @"原编码无候选：仅提示相差一次编辑的五笔词，空格/数字/点击确认；回车输出原码，Esc取消，不学习错码。") : (learning ? @"86五笔＋拼音 · 本地学习已开启 · −/＝翻页" : @"86五笔＋拼音 · 本地学习已关闭 · −/＝翻页");
     [content addSubview:status];
     _panel.contentView = content;
     [_panel setFrame:QWPanelFrameNearCaret(caret,NSMakeSize(width,height),visible) display:YES];

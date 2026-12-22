@@ -10,6 +10,14 @@ TEST_DIR=$(mktemp -d "$ROOT/build/test.XXXXXX")
 DATA="${1:-$ROOT/build/data}"
 # This sandbox is for the test process; it is NOT an entitlement of the app.
 sandbox-exec -p '(version 1)(allow default)(deny network*)' build/bin/engine_tests "$DATA" "$TEST_DIR/engine"
+clang -fobjc-arc -O2 -Wall -Wextra -Werror -Wno-unused-parameter \
+    -framework Foundation -I Vendor/dist/include -I Sources Sources/QWEngine.m tests/sentence_tests.m \
+    -L Vendor/dist/lib -lrime -Wl,-rpath,"$ROOT/Vendor/dist/lib" -o build/bin/sentence_tests
+sandbox-exec -p '(version 1)(allow default)(deny network*)' build/bin/sentence_tests "$DATA" "$TEST_DIR/sentence"
+clang -fobjc-arc -O2 -Wall -Wextra -Werror -Wno-unused-parameter \
+    -framework Foundation -I Vendor/dist/include -I Sources Sources/QWEngine.m tests/mode_tests.m \
+    -L Vendor/dist/lib -lrime -Wl,-rpath,"$ROOT/Vendor/dist/lib" -o build/bin/mode_tests
+sandbox-exec -p '(version 1)(allow default)(deny network*)' build/bin/mode_tests "$DATA" "$TEST_DIR/modes"
 TEST_APP="$TEST_DIR/ControllerTests.app"
 mkdir -p "$TEST_APP/Contents/MacOS" "$TEST_APP/Contents/Resources"
 cp Resources/SkyWubiLogo.png "$TEST_APP/Contents/Resources/"

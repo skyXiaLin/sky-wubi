@@ -2,11 +2,23 @@
 #import "QWCandidatePanel.h"
 QWEngine *QWSharedEngine;
 static NSRange QWNoRange(void) { return NSMakeRange(NSNotFound,NSNotFound); }
+static QWInputMode QWPreferredMode(void) {
+    NSInteger value=[NSUserDefaults.standardUserDefaults integerForKey:@"InputMode"];
+    return value>=QWInputModeMixed && value<=QWInputModePinyin ? (QWInputMode)value : QWInputModeMixed;
+}
+static NSString *QWModeName(QWInputMode mode) {
+    switch (mode) {
+        case QWInputModeWubi: return @"纯五笔";
+        case QWInputModePinyin: return @"纯拼音";
+        default: return @"混合输入";
+    }
+}
 
 @implementation QWInputHandler {
     RimeSessionId _session;
     NSUInteger _generation;
     BOOL _learning, _ascii, _shiftArmed, _hasMarkedText;
+    QWInputMode _mode;
     NSUInteger _inlineCursor;
     NSArray<NSDictionary *> *_nearby;
     NSString *_nearbyInput;
@@ -16,13 +28,18 @@ static NSRange QWNoRange(void) { return NSMakeRange(NSNotFound,NSNotFound); }
 }
 - (BOOL)ensureSession {
     BOOL learning = [NSUserDefaults.standardUserDefaults boolForKey:@"LocalLearning"];
+    QWInputMode mode=QWPreferredMode();
     if (!_session || _generation != QWSharedEngine.generation) {
-        _session = [QWSharedEngine newSessionLearning:learning];
+        _session = [QWSharedEngine newSessionMode:mode learning:learning];
         _generation = QWSharedEngine.generation;
         _learning = learning;
-    } else if (_learning != learning) {
-        if (!QWSharedEngine.api->select_schema(_session, learning ? "qingwubi_learn" : "qingwubi")) return NO;
+        _mode=mode;
+    } else if (_learning != learning || _mode != mode) {
+        [self commitComposition:_activeClient ?: self.client];
+        if (![QWSharedEngine selectMode:mode learning:learning session:_session]) return NO;
         _learning = learning;
+        _mode=mode;
+        _nearby=nil; _nearbyInput=nil; _nearbySelected=0;
     }
     if (!_panel) {
         _panel = [QWCandidatePanel new];
@@ -83,15 +100,17 @@ static NSRange QWNoRange(void) { return NSMakeRange(NSNotFound,NSNotFound); }
     }
     NSMutableDictionary *state = [[QWSharedEngine snapshot:_session] mutableCopy];
     NSString *raw=state[@"input"] ?: @"";
-    if ([state[@"candidates"] count]==0 && raw.length) {
+    if (_mode!=QWInputModePinyin && [state[@"candidates"] count]==0 && raw.length) {
         if (![_nearbyInput isEqualToString:raw]) {
-            _nearby=[QWSharedEngine nearbyWubiForInput:raw];
+            _nearby=[QWSharedEngine wubiCompletionsForInput:raw];
+            if (!_nearby.count) _nearby=[QWSharedEngine nearbyWubiForInput:raw];
             _nearbyInput=[raw copy];
             _nearbySelected=0;
         }
         if (_nearby.count) {
             state[@"candidates"]=_nearby;
             state[@"nearby"]=@YES;
+            state[@"completion"]=@([_nearby[0][@"completion"] boolValue]);
             state[@"highlighted"]=@(_nearbySelected);
             state[@"page"]=@0;
             state[@"lastPage"]=@YES;
@@ -150,7 +169,7 @@ static NSRange QWNoRange(void) { return NSMakeRange(NSNotFound,NSNotFound); }
             } else {
                 if (_shiftArmed) {
                     [self commitRaw:sender]; _ascii = !_ascii;
-                    [_panel showMode:_ascii ? @"英  ABC" : @"中  五拼" caret:[self caretForClient:sender]];
+                    [_panel showMode:_ascii ? @"英  ABC" : QWModeName(_mode) caret:[self caretForClient:sender]];
                 }
                 _shiftArmed = NO;
             }
@@ -204,13 +223,23 @@ static NSRange QWNoRange(void) { return NSMakeRange(NSNotFound,NSNotFound); }
 }
 - (NSMenu *)menu {
     NSMenu *menu = [[NSMenu alloc] initWithTitle:@"sky五笔"];
-    NSMenuItem *title = [[NSMenuItem alloc] initWithTitle:@"sky五笔 1.2.1" action:nil keyEquivalent:@""];
+    NSString *version=[NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"1.2.6";
+    NSMenuItem *title = [[NSMenuItem alloc] initWithTitle:[@"sky五笔 " stringByAppendingString:version] action:nil keyEquivalent:@""];
     [menu addItem:title];
     NSMenuItem *ascii = [menu addItemWithTitle:_ascii ? @"切换到中文（轻按 Shift）" : @"切换到英文（轻按 Shift）" action:@selector(toggleASCII:) keyEquivalent:@""];
     ascii.target = self;
     NSMenuItem *learn = [menu addItemWithTitle:@"本地学习常用词（默认关闭）" action:@selector(toggleLearning:) keyEquivalent:@""];
     learn.target = self;
     learn.state = [NSUserDefaults.standardUserDefaults boolForKey:@"LocalLearning"] ? NSControlStateValueOn : NSControlStateValueOff;
+    [menu addItem:NSMenuItem.separatorItem];
+    for (NSArray *choice in @[@[@(QWInputModeWubi),NSStringFromSelector(@selector(selectWubi:))],
+                              @[@(QWInputModePinyin),NSStringFromSelector(@selector(selectPinyin:))],
+                              @[@(QWInputModeMixed),NSStringFromSelector(@selector(selectMixed:))]]) {
+        QWInputMode mode=[choice[0] integerValue];
+        NSMenuItem *item=[menu addItemWithTitle:QWModeName(mode) action:NSSelectorFromString(choice[1]) keyEquivalent:@""];
+        item.target=self;
+        item.state=QWPreferredMode()==mode ? NSControlStateValueOn : NSControlStateValueOff;
+    }
     [menu addItem:NSMenuItem.separatorItem];
     for (NSArray *item in @[@[@"清除本地学习记录…",NSStringFromSelector(@selector(clearLearning:))],
                             @[@"打开本地数据文件夹",NSStringFromSelector(@selector(openData:))],
@@ -223,8 +252,27 @@ static NSRange QWNoRange(void) { return NSMakeRange(NSNotFound,NSNotFound); }
 - (void)toggleASCII:(id)sender {
     id client = _activeClient ?: self.client;
     [self commitRaw:client]; _ascii = !_ascii;
-    [_panel showMode:_ascii ? @"英  ABC" : @"中  五拼" caret:[self caretForClient:client]];
+    [_panel showMode:_ascii ? @"英  ABC" : QWModeName(_mode) caret:[self caretForClient:client]];
 }
+- (void)setInputMode:(QWInputMode)mode {
+    id client=_activeClient ?: self.client;
+    if (![self ensureSession]) return;
+    [self commitComposition:client];
+    QWInputMode previous=_mode;
+    [NSUserDefaults.standardUserDefaults setInteger:mode forKey:@"InputMode"];
+    if (![self ensureSession]) {
+        [NSUserDefaults.standardUserDefaults setInteger:previous forKey:@"InputMode"];
+        NSAlert *failure=[NSAlert new]; failure.messageText=@"切换输入模式失败";
+        failure.informativeText=@"设置未改变，请重新安装完整安装包后重试。";
+        [failure runModal]; return;
+    }
+    _ascii=NO; _shiftArmed=NO;
+    [self refresh:client];
+    [_panel showMode:QWModeName(_mode) caret:[self caretForClient:client]];
+}
+- (void)selectWubi:(id)sender { [self setInputMode:QWInputModeWubi]; }
+- (void)selectPinyin:(id)sender { [self setInputMode:QWInputModePinyin]; }
+- (void)selectMixed:(id)sender { [self setInputMode:QWInputModeMixed]; }
 - (BOOL)confirmLocalLearning {
         NSAlert *alert = [NSAlert new];
         alert.messageText = @"启用本地学习？";
@@ -292,6 +340,9 @@ static NSRange QWNoRange(void) { return NSMakeRange(NSNotFound,NSNotFound); }
 // helper target. Keep explicit entry points for every supported menu action.
 - (void)toggleASCII:(id)sender { [self.handler toggleASCII:sender]; }
 - (void)toggleLearning:(id)sender { [self.handler toggleLearning:sender]; }
+- (void)selectWubi:(id)sender { [self.handler selectWubi:sender]; }
+- (void)selectPinyin:(id)sender { [self.handler selectPinyin:sender]; }
+- (void)selectMixed:(id)sender { [self.handler selectMixed:sender]; }
 - (void)clearLearning:(id)sender { [self.handler clearLearning:sender]; }
 - (void)openData:(id)sender { [self.handler openData:sender]; }
 - (void)showGuide:(id)sender { [self.handler showGuide:sender]; }

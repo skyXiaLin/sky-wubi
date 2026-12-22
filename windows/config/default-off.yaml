@@ -2,10 +2,12 @@
 config_version: '1.0'
 schema_list:
   - schema: qingwubi
+  - schema: qing_wubi_only
+  - schema: qing_pinyin_only
 menu:
   page_size: 7
 switcher:
-  hotkeys: []
+  hotkeys: [Control+grave, F4]
   save_options: []
   fix_schema_list_order: true
 ascii_composer:

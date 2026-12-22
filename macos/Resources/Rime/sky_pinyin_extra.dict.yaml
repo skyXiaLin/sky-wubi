@@ -1,0 +1,7 @@
+# SkyWubi supplemental vocabulary. MIT. Keep upstream dictionaries unchanged.
+---
+name: sky_pinyin_extra
+version: '1.2.2'
+sort: by_weight
+...
+鞭尸	bian shi	200

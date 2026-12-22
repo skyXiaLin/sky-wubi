@@ -1,7 +1,7 @@
 # QingWubi original configuration. MIT. Dictionaries retain upstream licenses.
 schema:
   schema_id: qingwubi
-  name: sky五笔
+  name: sky五笔·混合输入
   icon: sky-wubi.ico
   version: '0.1.0'
   dependencies: [qing_pinyin]
@@ -16,7 +16,7 @@ engine:
   processors: [ascii_composer, recognizer, key_binder, speller, punctuator, selector, navigator, express_editor]
   segmentors: [ascii_segmentor, matcher, abc_segmentor, punct_segmentor, fallback_segmentor]
   translators: [punct_translator, table_translator, script_translator@pinyin]
-  filters: [reverse_lookup_filter@wubi_hint, uniquifier]
+  filters: [reverse_lookup_filter@wubi_hint, lua_filter@sky_wubi_fallback, uniquifier]
 speller:
   alphabet: abcdefghijklmnopqrstuvwxyz
   delimiter: "'"
@@ -36,6 +36,8 @@ pinyin:
   initial_quality: 0
   enable_completion: true
   enable_sentence: true
+  max_sentences: 3
+  sentence_cutoff_threshold: 0.2
   enable_user_dict: false
   spelling_hints: 0
 wubi_hint:
@@ -86,3 +88,4 @@ punctuator:
     '+': '+'
     '`': '`'
     '~': '~'
+__patch: sky_learning:/patch

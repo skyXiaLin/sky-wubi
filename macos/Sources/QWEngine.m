@@ -14,6 +14,8 @@
     if (_running) return YES;
     NSFileManager *fm = NSFileManager.defaultManager;
     for (NSString *required in @[@"default.yaml", @"qingwubi.schema.yaml", @"qingwubi_learn.schema.yaml",
+        @"qing_wubi_only.schema.yaml", @"qing_wubi_only_learn.schema.yaml",
+        @"qing_pinyin_only.schema.yaml", @"qing_pinyin_only_learn.schema.yaml",
         @"wubi86.table.bin", @"wubi86.prism.bin", @"wubi86.reverse.bin", @"pinyin_simp.table.bin", @"qing_pinyin.prism.bin"]) {
         if (![fm fileExistsAtPath:[[shared stringByAppendingPathComponent:@"build"] stringByAppendingPathComponent:required]]) {
             if (error) *error = [NSError errorWithDomain:@"QingWubi" code:1 userInfo:@{NSLocalizedDescriptionKey:@"离线词库缺失，请重新安装完整安装包。"}];
@@ -30,7 +32,7 @@
     traits.user_data_dir = _userDirectory.UTF8String;
     traits.distribution_name = "QingWubi";
     traits.distribution_code_name = "qingwubi";
-    traits.distribution_version = "1.2.1";
+    traits.distribution_version = "1.2.6";
     traits.app_name = "rime.qingwubi";
     traits.min_log_level = 3;
     traits.log_dir = ""; // No disk log; never log input or candidate text.
@@ -51,13 +53,27 @@
     }
 }
 - (RimeSessionId)newSessionLearning:(BOOL)learning {
+    return [self newSessionMode:QWInputModeMixed learning:learning];
+}
+- (RimeSessionId)newSessionMode:(QWInputMode)mode learning:(BOOL)learning {
     if (!_running) return 0;
     RimeSessionId session = _api->create_session();
-    if (session && !_api->select_schema(session, learning ? "qingwubi_learn" : "qingwubi")) {
+    if (session && ![self selectMode:mode learning:learning session:session]) {
         _api->destroy_session(session);
         return 0;
     }
     return session;
+}
+- (BOOL)selectMode:(QWInputMode)mode learning:(BOOL)learning session:(RimeSessionId)session {
+    if (!_running || !session) return NO;
+    NSString *schema;
+    switch (mode) {
+        case QWInputModeMixed: schema=learning ? @"qingwubi_learn" : @"qingwubi"; break;
+        case QWInputModeWubi: schema=learning ? @"qing_wubi_only_learn" : @"qing_wubi_only"; break;
+        case QWInputModePinyin: schema=learning ? @"qing_pinyin_only_learn" : @"qing_pinyin_only"; break;
+        default: return NO;
+    }
+    return _api->select_schema(session,schema.UTF8String);
 }
 - (NSDictionary *)snapshot:(RimeSessionId)session {
     RIME_STRUCT(RimeContext, context);
@@ -87,10 +103,7 @@
     _api->free_commit(&commit);
     return result;
 }
-- (NSArray<NSDictionary *> *)nearbyWubiForInput:(NSString *)input {
-    // One edit only, 3–5 lowercase letters; never change a valid Rime result.
-    if (input.length<3 || input.length>5 || [input rangeOfCharacterFromSet:
-        [[NSCharacterSet characterSetWithCharactersInString:@"abcdefghijklmnopqrstuvwxyz"] invertedSet]].location!=NSNotFound) return @[];
+- (void)loadWubiLookup {
     if (!_wubiLookup) {
         NSMutableDictionary *index=[NSMutableDictionary dictionary];
         NSString *dictionary=[NSString stringWithContentsOfFile:[_sharedDirectory stringByAppendingPathComponent:@"wubi86.dict.yaml"] encoding:NSUTF8StringEncoding error:NULL];
@@ -114,6 +127,38 @@
         }];
         _wubiLookup=[index copy];
     }
+}
+- (NSArray<NSDictionary *> *)wubiCompletionsForInput:(NSString *)input {
+    // Called only after Rime returns no exact Wubi/Pinyin candidates. Search
+    // true four-key prefixes before attempting substitutions or transpositions.
+    if (input.length!=3 || [input rangeOfCharacterFromSet:
+        [[NSCharacterSet characterSetWithCharactersInString:@"abcdefghijklmnopqrstuvwxy"] invertedSet]].location!=NSNotFound) return @[];
+    [self loadWubiLookup];
+    NSMutableArray *matches=[NSMutableArray array];
+    for (unichar c='a';c<='y';c++) {
+        NSString *code=[input stringByAppendingFormat:@"%C",c];
+        [matches addObjectsFromArray:_wubiLookup[code] ?: @[]];
+    }
+    [matches sortUsingComparator:^NSComparisonResult(NSDictionary *a,NSDictionary *b) {
+        NSComparisonResult order=[b[@"weight"] compare:a[@"weight"]];
+        if (order==NSOrderedSame) order=[a[@"code"] compare:b[@"code"]];
+        return order==NSOrderedSame ? [a[@"text"] compare:b[@"text"]] : order;
+    }];
+    NSMutableSet *seen=[NSMutableSet set];
+    NSMutableArray *results=[NSMutableArray array];
+    for (NSDictionary *match in matches) {
+        if ([seen containsObject:match[@"text"]]) continue;
+        [seen addObject:match[@"text"]];
+        [results addObject:@{@"text":match[@"text"],@"comment":[NSString stringWithFormat:@"〔五笔 %@〕",match[@"code"]],@"correction":match[@"code"],@"completion":@YES}];
+        if (results.count==7) break;
+    }
+    return results;
+}
+- (NSArray<NSDictionary *> *)nearbyWubiForInput:(NSString *)input {
+    // One edit only, 3–5 lowercase letters; never change a valid Rime result.
+    if (input.length<3 || input.length>5 || [input rangeOfCharacterFromSet:
+        [[NSCharacterSet characterSetWithCharactersInString:@"abcdefghijklmnopqrstuvwxyz"] invertedSet]].location!=NSNotFound) return @[];
+    [self loadWubiLookup];
     NSMutableSet<NSString *> *codes=[NSMutableSet set];
     for (NSUInteger i=0;i<input.length;i++) {
         NSMutableString *deleted=[input mutableCopy];
