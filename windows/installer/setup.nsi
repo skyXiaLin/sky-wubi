@@ -52,12 +52,12 @@ FunctionEnd
 
 Function .onInit
   ${IfNot} ${AtLeastWin8.1}
-    MessageBox MB_OK|MB_ICONSTOP "此版本要求 Windows 8.1 或更新系统；Windows 7/8 不受支持。"
+    MessageBox MB_OK|MB_ICONSTOP "此版本要求 Windows 8.1 或更新系统；Windows 7/8 不受支持。" /SD IDOK
     SetErrorLevel 1
     Quit
   ${EndIf}
   ${If} ${IsNativeARM64}
-    MessageBox MB_OK|MB_ICONSTOP "本套件暂以 Intel/AMD x86/x64 为目标，ARM64 尚未验证。"
+    MessageBox MB_OK|MB_ICONSTOP "本套件暂以 Intel/AMD x86/x64 为目标，ARM64 尚未验证。" /SD IDOK
     SetErrorLevel 1
     Quit
   ${EndIf}
@@ -126,7 +126,7 @@ FunctionEnd
 Function ConfirmLeave
   ${NSD_GetState} $Agree $0
   ${If} $0 != ${BST_CHECKED}
-    MessageBox MB_OK "请阅读并勾选同意，或取消安装。"
+    MessageBox MB_OK "请阅读并勾选同意，或取消安装。" /SD IDOK
     Abort
   ${EndIf}
 FunctionEnd
@@ -151,14 +151,14 @@ silent_base:
     ExecShellWait "open" "$INSTDIR\Upstream\weasel-0.18.0.0-installer.exe" "/S" SW_SHOWNORMAL $0
 base_finished:
     ${If} $0 != 0
-      MessageBox MB_OK|MB_ICONSTOP "底座安装未成功或已取消，未切换 sky五笔配置。"
+      MessageBox MB_OK|MB_ICONSTOP "底座安装未成功或已取消，未切换 sky五笔配置。" /SD IDOK
       SetErrorLevel 1
       Abort
     ${EndIf}
     Call FindWeasel
   ${EndIf}
   ${If} $WeaselRoot == ""
-    MessageBox MB_OK|MB_ICONSTOP "未检测到完整的小狼毫安装；配置未切换。"
+    MessageBox MB_OK|MB_ICONSTOP "未检测到完整的小狼毫安装；配置未切换。" /SD IDOK
     SetErrorLevel 1
     Abort
   ${EndIf}
@@ -192,7 +192,7 @@ base_finished:
   ExecWait '"$WeaselRoot\WeaselDeployer.exe" /deploy' $0
   ${If} $0 != 0
     Call RollbackCurrent
-    MessageBox MB_OK|MB_ICONSTOP "sky五笔部署失败，已尝试恢复原用户目录。数据和备份均保留，请检查部署日志。"
+    MessageBox MB_OK|MB_ICONSTOP "sky五笔部署失败，已尝试恢复原用户目录。数据和备份均保留，请检查部署日志。" /SD IDOK
     SetErrorLevel 1
     Abort
   ${EndIf}
@@ -215,12 +215,12 @@ base_finished:
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SkyWubi" "UninstallString" '$\"$INSTDIR\Uninstall-SkyWubi.exe$\"'
   Goto section_done
 unsafe_destination:
-  MessageBox MB_OK|MB_ICONSTOP "目标目录已有非本套件管理的文件，已停止安装，未覆盖这些文件。"
+  MessageBox MB_OK|MB_ICONSTOP "目标目录已有非本套件管理的文件，已停止安装，未覆盖这些文件。" /SD IDOK
   SetErrorLevel 1
   Abort
 deploy_missing:
   Call RollbackCurrent
-  MessageBox MB_OK|MB_ICONSTOP "未生成完整词库，已尝试恢复原 Rime 用户目录。不要把这次安装视为成功。"
+  MessageBox MB_OK|MB_ICONSTOP "未生成完整词库，已尝试恢复原 Rime 用户目录。不要把这次安装视为成功。" /SD IDOK
   SetErrorLevel 1
   Abort
 section_done:
@@ -246,5 +246,5 @@ Section "Uninstall"
   Delete "$SMPROGRAMS\sky五笔\卸载sky五笔套件.lnk"
   RMDir "$SMPROGRAMS\sky五笔"
   DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SkyWubi"
-  MessageBox MB_OK "sky五笔配置工具已移除，原 Rime 目录已尝试恢复。$\r$\n学习词库、备份和许可证保留在本机，小狼毫底座未卸载。$\r$\n请保存工作并注销重登。"
+  MessageBox MB_OK "sky五笔配置工具已移除，原 Rime 目录已尝试恢复。$\r$\n学习词库、备份和许可证保留在本机，小狼毫底座未卸载。$\r$\n请保存工作并注销重登。" /SD IDOK
 SectionEnd
