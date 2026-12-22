@@ -151,14 +151,17 @@ Section "sky五笔"
     !insertmacro InstallStage "installing-upstream-base"
     SetOutPath "$INSTDIR\Upstream"
     File "${VENDOR}\weasel-0.18.0.0-installer.exe"
+    ClearErrors
     IfSilent silent_base
-    ExecShellWait "open" "$INSTDIR\Upstream\weasel-0.18.0.0-installer.exe" "" SW_SHOWNORMAL $0
+    ExecShellWait "open" "$INSTDIR\Upstream\weasel-0.18.0.0-installer.exe" "" SW_SHOWNORMAL
     Goto base_finished
 silent_base:
-    ExecShellWait "open" "$INSTDIR\Upstream\weasel-0.18.0.0-installer.exe" "/S" SW_SHOWNORMAL $0
+    ExecShellWait "open" "$INSTDIR\Upstream\weasel-0.18.0.0-installer.exe" "/S" SW_SHOWNORMAL
 base_finished:
-    !insertmacro InstallStage "upstream-exit=$0"
-    ${If} $0 != 0
+    ; ExecShellWait has no exit-code output parameter. Check launch errors,
+    ; then validate the registered installation and its file version below.
+    ${If} ${Errors}
+      !insertmacro InstallStage "upstream-launch-failed"
       MessageBox MB_OK|MB_ICONSTOP "底座安装未成功或已取消，未切换 sky五笔配置。" /SD IDOK
       SetErrorLevel 1
       Abort
@@ -168,6 +171,14 @@ base_finished:
   ${If} $WeaselRoot == ""
     !insertmacro InstallStage "upstream-base-not-found"
     MessageBox MB_OK|MB_ICONSTOP "未检测到完整的小狼毫安装；配置未切换。" /SD IDOK
+    SetErrorLevel 1
+    Abort
+  ${EndIf}
+  ${GetFileVersion} "$WeaselRoot\WeaselServer.exe" $0
+  ${VersionCompare} "$0" "0.18.0.0" $1
+  ${If} $1 == "2"
+    !insertmacro InstallStage "upstream-version-too-old"
+    MessageBox MB_OK|MB_ICONSTOP "需要小狼毫 0.18.0 或更新版本；配置未切换。请完成底座升级后重试。" /SD IDOK
     SetErrorLevel 1
     Abort
   ${EndIf}
